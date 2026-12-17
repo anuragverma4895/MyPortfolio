@@ -31,10 +31,10 @@ const ProjectCard: React.FC<{ index: number } & TProject> = ({
         className="w-full"
       >
         <div 
-          className="project-card glass-card card-lift group w-full aspect-square rounded-2xl p-4 relative overflow-hidden flex flex-col cursor-pointer"
+          className="project-card glass-card card-lift group w-full h-full rounded-2xl p-4 relative overflow-hidden flex flex-col cursor-pointer"
           onClick={() => window.open(deployLink || sourceCodeLink, '_blank')}
         >
-          <div>
+          <div className="flex flex-col flex-1">
             <div className="relative aspect-video w-full overflow-hidden rounded-xl shrink-0">
               <img
                 src={image}
@@ -114,10 +114,10 @@ const AimlProjectCard: React.FC<{ index: number } & TAimlProject> = ({
         className="w-full"
       >
         <div 
-          className="project-card aiml-card card-lift group w-full aspect-square rounded-2xl p-4 relative overflow-hidden flex flex-col cursor-pointer"
+          className="project-card aiml-card card-lift group w-full h-full rounded-2xl p-4 relative overflow-hidden flex flex-col cursor-pointer"
           onClick={() => window.open(deployLink || sourceCodeLink, '_blank')}
         >
-          <div>
+          <div className="flex flex-col flex-1">
             <div className="relative aspect-video w-full overflow-hidden rounded-xl shrink-0">
               <img
                 src={image}
@@ -227,7 +227,7 @@ const Works = () => {
       </div>
 
       {/* ─── Full-Stack Development Section ─── */}
-      <div className="mt-20">
+      <div className="mt-12 sm:mt-20">
         <CategoryBadge
           icon={
             <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -256,7 +256,7 @@ const Works = () => {
       </div>
 
       {/* ─── AI / ML Section ─── */}
-      <div className="mt-24">
+      <div className="mt-16 sm:mt-24">
         <CategoryBadge
           icon={
             <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

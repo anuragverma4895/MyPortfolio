@@ -37,7 +37,7 @@ const ServiceCard: React.FC<IServiceCard> = ({ index, title, icon }) => (
       }}
     >
       <div
-        className="service-card-inner flex h-full min-h-[220px] sm:min-h-[240px] flex-col items-center justify-center gap-4 rounded-[20px] px-6 py-6 relative overflow-hidden"
+        className="service-card-inner flex h-full min-h-[170px] sm:min-h-[220px] md:min-h-[240px] flex-col items-center justify-center gap-3 sm:gap-4 rounded-[20px] px-4 py-5 sm:px-6 sm:py-6 relative overflow-hidden"
       >
         {/* Background glow on hover */}
         <div
@@ -50,7 +50,7 @@ const ServiceCard: React.FC<IServiceCard> = ({ index, title, icon }) => (
         <motion.img
           src={icon}
           alt={title}
-          className="h-14 w-14 object-contain relative z-10"
+          className="h-11 w-11 sm:h-14 sm:w-14 object-contain relative z-10"
           whileHover={{ scale: 1.15, rotate: 5 }}
           transition={{ type: "spring", stiffness: 300 }}
           style={{
@@ -59,7 +59,7 @@ const ServiceCard: React.FC<IServiceCard> = ({ index, title, icon }) => (
           loading="lazy"
         />
 
-        <h3 className="text-center text-[16px] sm:text-[18px] font-bold text-white relative z-10 leading-snug">
+        <h3 className="text-center text-[15px] sm:text-[18px] font-bold text-white relative z-10 leading-snug">
           {title}
         </h3>
       </div>
@@ -77,7 +77,7 @@ const About = () => {
         className="mt-8 w-full relative"
       >
         {/* Open layout with left accent border */}
-        <div className="about-open-section relative pl-6 sm:pl-8">
+        <div className="about-open-section relative pl-4 sm:pl-8">
           {/* Left gradient accent line */}
           <div
             className="absolute left-0 top-0 bottom-0 w-[3px] rounded-full"
@@ -164,7 +164,7 @@ const About = () => {
         }} />
       </motion.div>
 
-      <div className="mt-16 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div className="mt-10 sm:mt-16 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6">
         {services.map((service, index) => (
           <div key={service.title} className={index === services.length - 1 ? "col-span-2 sm:col-span-1 lg:col-span-1" : ""}>
             <ServiceCard index={index} {...service} />

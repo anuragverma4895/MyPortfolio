@@ -6,11 +6,11 @@ const Footer = () => {
   return (
     <footer className="relative z-0 overflow-hidden border-t border-white/[0.04] pb-6 pt-6" style={{ background: 'var(--bg-primary)' }}>
       <div className={`${styles.paddingX} mx-auto max-w-7xl`}>
-        <div className="flex flex-col items-center justify-between gap-4 text-[14px] text-secondary md:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 text-center md:text-left text-[13px] sm:text-[14px] text-secondary md:flex-row">
           <p>
             © {currentYear} <span className="text-white font-medium">Anurag Verma</span>. All rights reserved.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
             <a
               href="https://github.com/anuragverma4895"
               target="_blank"
@@ -45,7 +45,7 @@ const Footer = () => {
         </div>
 
         {/* Built with passion */}
-        <div className="mt-4 flex justify-center">
+        <div className="mt-4 flex justify-center text-center">
           <span className="text-[12px] text-white/40">
             Designed & Developed by Anurag Verma · MERN & AI Engineer
           </span>

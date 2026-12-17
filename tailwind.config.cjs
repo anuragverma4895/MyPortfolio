@@ -3,6 +3,14 @@ module.exports = {
   content: ["./src/**/*.{js,jsx,ts,tsx}"],
   mode: "jit",
   theme: {
+    screens: {
+      xs: "450px",
+      sm: "640px",
+      md: "768px",
+      lg: "1024px",
+      xl: "1280px",
+      "2xl": "1536px",
+    },
     extend: {
       colors: {
         primary: "#030014",
@@ -22,9 +30,6 @@ module.exports = {
         "glow-cyan": "0 0 20px rgba(0, 240, 255, 0.3), 0 0 60px rgba(0, 240, 255, 0.1)",
         "glow-magenta": "0 0 20px rgba(255, 0, 110, 0.3), 0 0 60px rgba(255, 0, 110, 0.1)",
         "glow-purple": "0 0 20px rgba(145, 94, 255, 0.3), 0 0 60px rgba(145, 94, 255, 0.1)",
-      },
-      screens: {
-        xs: "450px",
       },
       backgroundImage: {
         "hero-pattern": "linear-gradient(135deg, #030014 0%, #0a0a2e 40%, #120d28 70%, #030014 100%)",

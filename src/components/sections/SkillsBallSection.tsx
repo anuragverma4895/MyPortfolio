@@ -98,7 +98,7 @@ const SkillPill: React.FC<{
       className="group/pill relative cursor-default"
     >
       <div
-        className={`skill-pill relative flex items-center gap-2.5 rounded-xl border px-4 py-3 text-[13px] font-semibold backdrop-blur-sm transition-all duration-300 group-hover/pill:shadow-xl overflow-hidden ${isLight ? "border-slate-200 bg-white/90 text-slate-800 group-hover/pill:border-slate-300 group-hover/pill:text-slate-950" : "border-white/10 bg-white/[0.04] text-slate-100 group-hover/pill:border-white/25 group-hover/pill:text-white"}`}
+        className={`skill-pill relative flex items-center gap-2 sm:gap-2.5 rounded-xl border px-3 py-2 sm:px-4 sm:py-3 text-[12px] sm:text-[13px] font-semibold backdrop-blur-sm transition-all duration-300 group-hover/pill:shadow-xl overflow-hidden ${isLight ? "border-slate-200 bg-white/90 text-slate-800 group-hover/pill:border-slate-300 group-hover/pill:text-slate-950" : "border-white/10 bg-white/[0.04] text-slate-100 group-hover/pill:border-white/25 group-hover/pill:text-white"}`}
         style={{
           background: isLight
             ? 'linear-gradient(135deg, rgba(255,255,255,0.98) 0%, rgba(248,250,252,0.96) 100%)'
@@ -126,7 +126,7 @@ const SkillPill: React.FC<{
             style={{ backgroundColor: accentHex }}
           />
         )}
-        <span className={`relative z-10 whitespace-nowrap text-[14px] font-semibold ${isLight ? "text-slate-800" : "text-slate-100"}`}>{name}</span>
+        <span className={`relative z-10 text-[13px] sm:text-[14px] font-semibold ${isLight ? "text-slate-800" : "text-slate-100"}`}>{name}</span>
       </div>
     </motion.div>
   );
@@ -189,7 +189,7 @@ const CategoryCard: React.FC<{
           }}
         >
           <div
-            className={`relative h-full rounded-[15px] p-6 overflow-hidden ${isLight ? '' : 'bg-[#070515]'}`}
+            className={`relative h-full rounded-[15px] p-4 sm:p-6 overflow-hidden ${isLight ? '' : 'bg-[#070515]'}`}
             style={isLight ? { background: 'linear-gradient(135deg, #ffffff, #fafaf8)' } : undefined}
           >
             {/* Animated background pattern */}
@@ -324,9 +324,9 @@ function SkillsBallSection({
         <div className="absolute right-1/4 bottom-20 h-60 w-60 rounded-full bg-amber-500/[0.04] blur-[80px]" />
       </div>
 
-      <div className="skill-section-shell relative z-10 mx-auto max-w-7xl px-6 sm:px-10">
+      <div className="skill-section-shell relative z-10 mx-auto max-w-7xl px-4 sm:px-10">
         {/* Header */}
-        <div className="mb-14 text-center">
+        <div className="mb-8 sm:mb-14 text-center">
           <p className={styles.sectionSubText}>{subtitle}</p>
           <h2 className={styles.sectionHeadText}>{title}</h2>
           <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-7 text-white/55">
@@ -345,7 +345,7 @@ function SkillsBallSection({
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
-            className="mx-auto mb-12 flex max-w-4xl flex-wrap items-center justify-center gap-3"
+            className="mx-auto mb-8 sm:mb-12 flex max-w-4xl flex-wrap items-center justify-center gap-2 sm:gap-3"
           >
             {skillCategories.map(cat => (
               <div

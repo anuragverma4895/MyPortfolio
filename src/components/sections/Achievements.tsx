@@ -181,12 +181,12 @@ const Achievements = () => {
       <Header useMotion={true} p="What I've accomplished" h2="Achievements & Stats." />
 
       {/* ─── Coding Stats Row ─── */}
-      <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
+      <div className="mt-8 sm:mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-6">
         {codingStats.map((stat, i) => (
           <motion.div
             key={stat.platform}
             variants={fadeIn('up', 'spring', i * 0.1, 0.6)}
-            className="glass-card card-lift group relative overflow-hidden rounded-2xl p-5 sm:p-6 text-center"
+            className="glass-card card-lift group relative overflow-hidden rounded-2xl p-4 sm:p-6 text-center"
           >
             {/* Hover glow */}
             <div
@@ -211,14 +211,14 @@ const Achievements = () => {
 
               {/* Stat value */}
               <p
-                className="text-[28px] sm:text-[32px] font-black"
+                className="text-[24px] sm:text-[32px] font-black"
                 style={{ color: stat.accent }}
               >
                 {stat.stat}
               </p>
 
               {/* Label */}
-              <p className="mt-1 text-[12px] font-semibold uppercase tracking-[0.15em] text-secondary">
+              <p className="mt-1 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] text-secondary">
                 {stat.label}
               </p>
 
@@ -241,12 +241,12 @@ const Achievements = () => {
           <span className="gradient-text-cyan">KEY HIGHLIGHTS</span>
         </motion.h4>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" style={{ gridAutoRows: '1fr' }}>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:auto-rows-fr">
           {achievements.map((item, i) => (
             <motion.div
               key={item.title}
               variants={fadeIn('up', 'spring', 0.1 + i * 0.08, 0.6)}
-              className="glass-card card-lift group relative overflow-hidden rounded-2xl p-6 flex flex-col h-full"
+              className="glass-card card-lift group relative overflow-hidden rounded-2xl p-5 sm:p-6 flex flex-col h-full"
             >
               {/* Top glow on hover */}
               <div
@@ -346,7 +346,7 @@ const Achievements = () => {
       {/* ─── Bottom stat bar ─── */}
       <motion.div
         variants={fadeIn('up', 'tween', 0.4, 0.8)}
-        className="mt-12 flex flex-wrap items-center justify-center gap-6 sm:gap-10 rounded-2xl border border-white/[0.04] bg-white/[0.01] px-6 py-5"
+        className="mt-10 sm:mt-12 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-5 sm:gap-10 rounded-2xl border border-white/[0.04] bg-white/[0.01] px-4 sm:px-6 py-5"
       >
         <div className="text-center">
           <p className="text-[28px] font-black gradient-text-cyan">

@@ -94,10 +94,10 @@ const Contact = () => {
             );
           })}
 
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <button
               type="submit"
-              className="btn-solid w-fit rounded-xl px-8 py-3 text-[14px] font-bold cursor-pointer flex items-center gap-2 active:scale-95 transition-transform"
+              className="btn-solid w-full sm:w-fit justify-center rounded-xl px-8 py-3 text-[14px] font-bold cursor-pointer flex items-center gap-2 active:scale-95 transition-transform"
             >
               {/* WhatsApp icon */}
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -115,7 +115,7 @@ const Contact = () => {
 
       <motion.div
         variants={slideIn("right", "tween", 0.2, 1)}
-        className="contact-earth w-full h-[330px] md:h-[480px] xl:h-[560px]"
+        className="contact-earth w-full h-[260px] xs:h-[310px] md:h-[480px] xl:h-[560px]"
       >
         <EarthCanvas />
       </motion.div>

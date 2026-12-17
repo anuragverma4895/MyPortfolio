@@ -68,9 +68,9 @@ const ProfileSection = () => {
       {/* Tagline */}
       <motion.div
         variants={fadeIn('up', 'tween', 0, 0.6)}
-        className="mb-16 flex flex-col items-center text-center"
+        className="mb-10 sm:mb-16 flex flex-col items-center text-center"
       >
-        <p className="max-w-xl text-[18px] font-medium text-secondary">
+        <p className="max-w-xl text-[16px] sm:text-[18px] font-medium text-secondary">
           Engineered with precision, built for scale. Open to impactful engineering roles and client collaborations.
         </p>
       </motion.div>
@@ -114,12 +114,12 @@ const ProfileSection = () => {
             {contactHighlights.map(item => (
               <div
                 key={item.label}
-                className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2 transition-all duration-300 hover:border-accent-cyan/20 hover:bg-white/[0.04]"
+                className="flex flex-wrap xs:flex-nowrap items-center gap-1.5 xs:gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2 transition-all duration-300 hover:border-accent-cyan/20 hover:bg-white/[0.04]"
               >
                 <span className="text-[10px] uppercase tracking-[0.2em] whitespace-nowrap shrink-0" style={{ color: 'rgba(0, 240, 255, 0.6)' }}>
                   {item.label}
                 </span>
-                <span className="text-[13px] text-white/85">{item.value}</span>
+                <span className="min-w-0 text-[13px] text-white/85">{item.value}</span>
               </div>
             ))}
           </div>
