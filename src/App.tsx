@@ -5,20 +5,20 @@ import Hero from './components/sections/Hero';
 import Works from './components/sections/Works';
 import Education from './components/sections/Education';
 import Achievements from './components/sections/Achievements';
+import SkillsBallSection from './components/sections/SkillsBallSection';
+import ProfileSection from './components/sections/ProfileSection';
+import Contact from './components/sections/Contact';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
+import SocialSidebar from './components/layout/SocialSidebar';
+import ResumeButton from './components/layout/ResumeButton';
+import WhatsAppButton from './components/layout/WhatsAppButton';
+import AiAssistant from './components/layout/AiAssistant';
 import { config } from './constants/config';
 import { technologies } from './constants';
 import { useTheme } from './context/ThemeContext';
 
-const SkillsBallSection = lazy(() => import('./components/sections/SkillsBallSection'));
 const StarsCanvas = lazy(() => import('./components/canvas/Stars'));
-const ProfileSection = lazy(() => import('./components/sections/ProfileSection'));
-const Contact = lazy(() => import('./components/sections/Contact'));
-const SocialSidebar = lazy(() => import('./components/layout/SocialSidebar'));
-const ResumeButton = lazy(() => import('./components/layout/ResumeButton'));
-const WhatsAppButton = lazy(() => import('./components/layout/WhatsAppButton'));
-const AiAssistant = lazy(() => import('./components/layout/AiAssistant'));
 
 const pageIds = ['home', 'about', 'skills', 'education', 'achievements', 'work', 'contact'] as const;
 type PageId = (typeof pageIds)[number];
@@ -29,8 +29,6 @@ const getPageFromHash = (): PageId => {
   const id = window.location.hash.slice(1);
   return isPageId(id) ? id : 'home';
 };
-
-const SectionFallback = () => <div className="min-h-[28rem]" aria-busy="true" />;
 
 const App = () => {
   const [activePage, setActivePage] = useState<PageId>(getPageFromHash);
@@ -103,18 +101,12 @@ const App = () => {
               <Hero />
             </div>
             <About />
-            <Suspense fallback={<SectionFallback />}>
-              <SkillsBallSection skills={technologies} />
-            </Suspense>
+            <SkillsBallSection skills={technologies} />
             <Education />
             <Achievements />
             <Works />
-            <Suspense fallback={<SectionFallback />}>
-              <Contact />
-            </Suspense>
-            <Suspense fallback={<SectionFallback />}>
-              <ProfileSection />
-            </Suspense>
+            <Contact />
+            <ProfileSection />
             <Footer />
           </>
         );
@@ -163,18 +155,14 @@ const App = () => {
           : 'portfolio-section-page relative z-10'}
         aria-label={activePage === 'home' ? 'Home page' : activePage + ' page'}
       >
-        <Suspense fallback={<SectionFallback />}>
-          {renderPage()}
-        </Suspense>
+        {renderPage()}
         {activePage === 'contact' && <Footer />}
       </main>
 
-      <Suspense fallback={null}>
-        <SocialSidebar />
-        <WhatsAppButton onClick={() => navigateTo('contact')} />
-        <ResumeButton />
-        <AiAssistant />
-      </Suspense>
+      <SocialSidebar />
+      <WhatsAppButton onClick={() => navigateTo('contact')} />
+      <ResumeButton />
+      <AiAssistant />
     </div>
   );
 };

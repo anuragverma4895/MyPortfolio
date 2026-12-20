@@ -281,7 +281,7 @@ const AiAssistant = () => {
       <motion.div
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 2.0, duration: 0.5, type: 'spring', stiffness: 200 }}
+        transition={{ delay: 0.3, duration: 0.35, type: 'spring', stiffness: 220 }}
         className="ai-fab-group fixed right-4 bottom-5 md:right-5 md:bottom-[94px] z-[100] flex items-center justify-center"
         style={{ display: isOpen ? 'none' : undefined }}
       >

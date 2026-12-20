@@ -119,17 +119,13 @@ const Education = () => {
             </h4>
 
             <div className="flex flex-wrap gap-2.5">
-              {educationData.coursework.map((course, i) => (
-                <motion.span
+              {educationData.coursework.map((course) => (
+                <span
                   key={course}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.1 + i * 0.05, duration: 0.3 }}
                   className="rounded-xl border border-white/[0.06] bg-white/[0.03] px-3 py-2 sm:px-4 sm:py-2.5 text-[12px] sm:text-[13px] font-medium text-white/75 transition-all duration-300 hover:border-accent-cyan/20 hover:bg-accent-cyan/[0.05] hover:text-white cursor-default"
                 >
                   {course}
-                </motion.span>
+                </span>
               ))}
             </div>
           </div>

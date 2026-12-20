@@ -37,12 +37,13 @@ const ProjectCard: React.FC<{ index: number } & TProject> = ({
           onClick={() => window.open(deployLink || sourceCodeLink, '_blank')}
         >
           <div className="flex flex-col flex-1">
-            <div className="relative aspect-video w-full overflow-hidden rounded-xl shrink-0">
+            <div className="relative aspect-video w-full overflow-hidden rounded-xl shrink-0 bg-white/[0.03]">
               <img
                 src={image}
                 alt={`${name} preview`}
                 className="h-full w-full rounded-xl object-cover object-top transition-transform duration-700 group-hover:scale-110"
-                loading="lazy"
+                loading="eager"
+                decoding="async"
               />
 
               <div className="card-img_hover absolute inset-0 m-3 flex justify-end gap-2 opacity-100 transition-all duration-300">
@@ -120,12 +121,13 @@ const AimlProjectCard: React.FC<{ index: number } & TAimlProject> = ({
           onClick={() => window.open(deployLink || sourceCodeLink, '_blank')}
         >
           <div className="flex flex-col flex-1">
-            <div className="relative aspect-video w-full overflow-hidden rounded-xl shrink-0">
+            <div className="relative aspect-video w-full overflow-hidden rounded-xl shrink-0 bg-white/[0.03]">
               <img
                 src={image}
                 alt={`${name} preview`}
                 className="h-full w-full rounded-xl object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
+                loading="eager"
+                decoding="async"
               />
 
               <div className="absolute inset-0 m-3 flex justify-end items-start gap-2 opacity-100 transition-opacity duration-300">

@@ -56,7 +56,8 @@ const ServiceCard: React.FC<IServiceCard> = ({ index, title, icon }) => (
           style={{
             filter: 'drop-shadow(0 0 12px rgba(0, 240, 255, 0.3))',
           }}
-          loading="lazy"
+          loading="eager"
+          decoding="async"
         />
 
         <h3 className="text-center text-[15px] sm:text-[18px] font-bold text-white relative z-10 leading-snug">

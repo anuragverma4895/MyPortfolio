@@ -55,7 +55,7 @@ const SocialSidebar = () => {
     <motion.div
       initial={{ x: -100, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
-      transition={{ delay: 1.5, duration: 0.8, ease: 'easeOut' }}
+      transition={{ delay: 0.2, duration: 0.4, ease: 'easeOut' }}
       className="fixed left-5 bottom-6 z-30 hidden md:flex flex-col items-center gap-4"
     >
       {socialLinks.map((social, index) => (
@@ -67,7 +67,7 @@ const SocialSidebar = () => {
           title={social.name}
           initial={{ x: -50, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
-          transition={{ delay: 1.8 + index * 0.1, duration: 0.5 }}
+          transition={{ delay: 0.25 + index * 0.05, duration: 0.35 }}
           className="group relative flex items-center justify-center w-12 h-12 rounded-xl border border-white/[0.08] text-secondary hover:text-white transition-all duration-300"
           style={{
             background: 'rgba(12, 10, 30, 0.6)',

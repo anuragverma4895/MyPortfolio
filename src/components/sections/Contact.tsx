@@ -1,11 +1,12 @@
-import React, { useState, useRef } from "react";
+import React, { lazy, Suspense, useState, useRef } from "react";
 import { motion } from "framer-motion";
 
-import { EarthCanvas } from "../canvas";
 import { SectionWrapper } from "../../hoc";
 import { slideIn } from "../../utils/motion";
 import { config } from "../../constants/config";
 import { Header } from "../atoms/Header";
+
+const EarthCanvas = lazy(() => import("../canvas/Earth"));
 
 const INITIAL_STATE = Object.fromEntries(
   Object.keys(config.contact.form).map((input) => [input, ""])
@@ -174,7 +175,15 @@ const Contact = () => {
         variants={slideIn("right", "tween", 0.05, 0.45)}
         className="contact-earth w-full h-[260px] xs:h-[310px] md:h-[480px] xl:h-[560px]"
       >
-        <EarthCanvas />
+        <Suspense
+          fallback={
+            <div className="flex h-full w-full items-center justify-center rounded-2xl border border-black/5 dark:border-white/5">
+              <div className="h-12 w-12 animate-spin rounded-full border-2 border-accent-cyan border-t-transparent" />
+            </div>
+          }
+        >
+          <EarthCanvas />
+        </Suspense>
       </motion.div>
     </div>
   );

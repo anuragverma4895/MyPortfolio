@@ -82,16 +82,11 @@ const skillCategories = [
 const SkillPill: React.FC<{
   name: string;
   icon?: string;
-  index: number;
   accentHex: string;
   isLight: boolean;
-}> = ({ name, icon, index, accentHex, isLight }) => {
+}> = ({ name, icon, accentHex, isLight }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.92 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true }}
-      transition={{ delay: Math.min(index * 0.02, 0.12), duration: 0.25, ease: 'easeOut' }}
       whileHover={SUPPORTS_HOVER ? {
         scale: 1.06,
         y: -3,
@@ -120,7 +115,8 @@ const SkillPill: React.FC<{
             src={icon}
             alt={name}
             className="relative z-10 h-5 w-5 object-contain transition-all duration-300 group-hover/pill:scale-125 group-hover/pill:drop-shadow-[0_0_6px_rgba(255,255,255,0.4)]"
-            loading="lazy"
+            loading="eager"
+            decoding="async"
           />
         ) : (
           <span
@@ -257,12 +253,11 @@ const CategoryCard: React.FC<{
 
             {/* Skills grid */}
             <div className="relative z-10 flex flex-wrap gap-2.5">
-              {category.skills.map((skill, i) => (
+              {category.skills.map((skill) => (
                 <SkillPill
                   key={skill}
                   name={skill}
                   icon={getIconForSkill(skill)}
-                  index={i}
                   accentHex={category.accentHex}
                   isLight={isLight}
                 />
@@ -288,12 +283,8 @@ function SkillsBallSection({
   );
 
   return (
-    <motion.section
+    <section
       id={id}
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.02 }}
-      transition={{ type: 'tween', duration: 0.35, ease: 'easeOut' }}
       className="relative overflow-hidden py-8 sm:py-10"
     >
       <span className="hash-span">&nbsp;</span>
@@ -321,11 +312,7 @@ function SkillsBallSection({
         </div>
 
         {/* Floating stats pills */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.35, ease: 'easeOut' }}
+        <div
           className="mx-auto mb-8 sm:mb-12 flex max-w-4xl flex-wrap items-center justify-center gap-2 sm:gap-3"
         >
           {skillCategories.map(cat => (
@@ -349,15 +336,10 @@ function SkillsBallSection({
               {totalSkills}+ Skills
             </span>
           </div>
-        </motion.div>
+        </div>
 
         {/* 3D Category cards grid */}
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.02 }}
-          className="grid grid-cols-1 gap-6 md:grid-cols-2"
-        >
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {skillCategories.map((category, index) => (
             <CategoryCard
               key={category.title}
@@ -366,9 +348,9 @@ function SkillsBallSection({
               allSkillIcons={skills}
             />
           ))}
-        </motion.div>
+        </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
 
