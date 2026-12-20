@@ -1,5 +1,11 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
+const GEMINI_MODELS = [
+  'gemini-flash-lite-latest',
+  'gemini-3.1-flash-lite',
+  'gemini-3-flash-preview',
+];
+
 const ANURAG_SYSTEM_PROMPT = `You are Anurag Verma's personal portfolio AI assistant. Your sole purpose is to answer questions about Anurag based on the information provided below. You represent Anurag professionally and helpfully.
 
 RULES:
@@ -99,29 +105,29 @@ FULL-STACK DEVELOPMENT PROJECTS
 AI/ML & DATA SCIENCE PROJECTS
 ═══════════════════════════════════════
 
-1. AI Coding Agent
+1. WooCommerce Agent Connector
+   - Tech: MCP, Node.js, WooCommerce REST API
+   - Features: MCP-compatible connector letting AI agents securely access WooCommerce orders with search, pagination, validation, retries, and rate-limit handling
+
+2. AI Coding Agent
    - Tech: Python, Gemini LLM, ReAct loop
    - Features: Autonomous agent that explores repos, parses architecture, implements specs via LLM
 
-2. RAG Pipeline with Automated Answer Evaluation
+3. RAG Pipeline with Automated Answer Evaluation
    - Tech: LLM, RAG, Vector DB
    - Features: Enterprise-grade RAG pipeline with vector search + LLM synthesis
 
-3. AI-Generated Text Detection Platform
+4. AI-Generated Text Detection Platform
    - Tech: TypeScript, Transformers, NLP
    - Features: Machine-generated content detection, confidence scoring, sentence-level highlighting
 
-4. AI-Generated Text Detection (Browser Extension)
+5. AI-Generated Text Detection (Browser Extension)
    - Tech: NLP, Transformers, Deep Learning
    - Features: Browser extension for real-time AI text classification
 
-5. AI Image Generator
+6. AI Image Generator
    - Tech: Generative AI, Diffusion Models, Python
    - Features: Text-to-image synthesis, prompt weighting, style customization
-
-6. Dogs vs Cats CNN
-   - Tech: Python, TensorFlow/Keras, CNN
-   - Features: Training accuracy ~98%, Validation accuracy ~91.5%
 
 7. Customer Churn Prediction
    - Tech: Scikit-learn, Pandas
@@ -182,25 +188,50 @@ export default async function handler(req, res) {
     const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
 
     const chatHistory = Array.isArray(history)
-      ? history.slice(-20).map((msg) => ({
-          role: msg.role === 'user' ? 'user' : 'model',
-          parts: [{ text: msg.content }],
-        }))
+      ? history
+          .filter((msg) => msg && typeof msg.content === 'string' && msg.content.trim())
+          .slice(-20)
+          .map((msg) => ({
+            role: msg.role === 'user' ? 'user' : 'model',
+            parts: [{ text: msg.content }],
+          }))
       : [];
 
-    const model = genAI.getGenerativeModel({
-      model: 'gemini-3.6-flash',
-      systemInstruction: ANURAG_SYSTEM_PROMPT,
-    });
+    let lastError = null;
+    let streamedAnyText = false;
 
-    const chat = model.startChat({ history: chatHistory });
-    const result = await chat.sendMessageStream(message.trim());
+    for (const modelName of GEMINI_MODELS) {
+      try {
+        const model = genAI.getGenerativeModel({
+          model: modelName,
+          systemInstruction: ANURAG_SYSTEM_PROMPT,
+        });
 
-    for await (const chunk of result.stream) {
-      const text = chunk.text();
-      if (text) {
-        res.write(`data: ${JSON.stringify({ text })}\n\n`);
+        const chat = model.startChat({ history: chatHistory });
+        const result = await chat.sendMessageStream(message.trim());
+
+        for await (const chunk of result.stream) {
+          const text = chunk.text();
+          if (text) {
+            streamedAnyText = true;
+            res.write(`data: ${JSON.stringify({ text })}\n\n`);
+          }
+        }
+
+        if (streamedAnyText) {
+          break;
+        }
+      } catch (modelErr) {
+        lastError = modelErr;
+        console.warn(`Gemini model ${modelName} failed:`, modelErr?.status || modelErr?.message);
+        if (streamedAnyText) {
+          throw modelErr;
+        }
       }
+    }
+
+    if (!streamedAnyText && lastError) {
+      throw lastError;
     }
 
     res.write(`data: [DONE]\n\n`);

@@ -9,10 +9,10 @@ import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import { config } from './constants/config';
 import { technologies } from './constants';
+import { useTheme } from './context/ThemeContext';
 
 const SkillsBallSection = lazy(() => import('./components/sections/SkillsBallSection'));
 const StarsCanvas = lazy(() => import('./components/canvas/Stars'));
-const EarthCanvas = lazy(() => import('./components/canvas/Earth'));
 const ProfileSection = lazy(() => import('./components/sections/ProfileSection'));
 const Contact = lazy(() => import('./components/sections/Contact'));
 const SocialSidebar = lazy(() => import('./components/layout/SocialSidebar'));
@@ -34,6 +34,7 @@ const SectionFallback = () => <div className="min-h-[28rem]" aria-busy="true" />
 
 const App = () => {
   const [activePage, setActivePage] = useState<PageId>(getPageFromHash);
+  const { theme } = useTheme();
 
   const navigateTo = useCallback((page: PageId) => {
     const base = window.location.pathname + window.location.search;
@@ -144,12 +145,11 @@ const App = () => {
         style={{ background: 'var(--bg-primary)' }}
         aria-hidden="true"
       >
-        <Suspense fallback={null}>
-          <StarsCanvas />
-          <div className="absolute inset-0 m-auto flex h-[80vh] w-full max-w-[800px] items-center justify-center opacity-20">
-            <EarthCanvas />
-          </div>
-        </Suspense>
+        {theme === 'dark' && (
+          <Suspense fallback={null}>
+            <StarsCanvas />
+          </Suspense>
+        )}
       </div>
 
       <div className="relative z-[50]">

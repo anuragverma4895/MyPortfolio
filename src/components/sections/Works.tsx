@@ -10,6 +10,8 @@ import { Header } from '../atoms/Header';
 import { TProject } from '../../types';
 import { TAimlProject } from '../../constants';
 
+const SUPPORTS_HOVER = typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches;
+
 const ProjectCard: React.FC<{ index: number } & TProject> = ({
   index,
   name,
@@ -20,14 +22,14 @@ const ProjectCard: React.FC<{ index: number } & TProject> = ({
 }) => {
   return (
     <motion.div
-      variants={fadeIn('up', 'spring', index * 0.2, 0.75)}
+      variants={fadeIn('up', 'tween', Math.min(index * 0.04, 0.16), 0.35)}
       className="w-full flex"
     >
       <Tilt
         glareEnable={false}
-        tiltEnable
-        tiltMaxAngleX={15}
-        tiltMaxAngleY={15}
+        tiltEnable={SUPPORTS_HOVER}
+        tiltMaxAngleX={12}
+        tiltMaxAngleY={12}
         className="w-full"
       >
         <div 
@@ -103,14 +105,14 @@ const AimlProjectCard: React.FC<{ index: number } & TAimlProject> = ({
 }) => {
   return (
     <motion.div
-      variants={fadeIn('up', 'spring', index * 0.2, 0.75)}
+      variants={fadeIn('up', 'tween', Math.min(index * 0.04, 0.16), 0.35)}
       className="w-full flex"
     >
       <Tilt
         glareEnable={false}
-        tiltEnable
-        tiltMaxAngleX={20}
-        tiltMaxAngleY={20}
+        tiltEnable={SUPPORTS_HOVER}
+        tiltMaxAngleX={12}
+        tiltMaxAngleY={12}
         className="w-full"
       >
         <div 

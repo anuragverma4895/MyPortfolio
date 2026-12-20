@@ -1,14 +1,13 @@
 import * as THREE from "three";
 import { useState, useRef, useEffect } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 import { Points, PointMaterial, Preload } from "@react-three/drei";
 import { random } from "maath";
 
 const Stars = (props: any) => {
   const ref = useRef<THREE.Points>(null!);
   const [sphere] = useState(() => {
-    const s = random.inSphere(new Float32Array(3003), { radius: 1.2 }) as Float32Array;
-    // Filter out any NaN values just in case
+    const s = random.inSphere(new Float32Array(2100), { radius: 1.2 }) as Float32Array;
     for (let i = 0; i < s.length; i++) {
       if (isNaN(s[i])) s[i] = 0;
     }
@@ -37,41 +36,23 @@ const Stars = (props: any) => {
   );
 };
 
-// Pause rendering when not visible
-function VisibilityController() {
-  const { gl } = useThree();
-  const containerRef = useRef<HTMLElement | null>(null);
+const StarsCanvas = () => {
+  const [isActive, setIsActive] = useState(() => !document.hidden);
 
   useEffect(() => {
-    containerRef.current = gl.domElement.parentElement;
-    if (!containerRef.current) return;
+    const onVisibilityChange = () => setIsActive(!document.hidden);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", onVisibilityChange);
+  }, []);
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          gl.setAnimationLoop(null); // resume default loop
-        } else {
-          gl.setAnimationLoop(() => { }); // pause rendering
-        }
-      },
-      { threshold: 0.05 }
-    );
-    observer.observe(containerRef.current);
-    return () => observer.disconnect();
-  }, [gl]);
-
-  return null;
-}
-
-const StarsCanvas = () => {
   return (
     <div className="absolute inset-0 z-[-1] h-auto w-full">
       <Canvas
+        frameloop={isActive ? "always" : "never"}
         camera={{ position: [0, 0, 1] }}
         dpr={[1, 1.5]}
         gl={{ powerPreference: "low-power", antialias: false }}
       >
-        <VisibilityController />
         <Stars />
         <Preload all />
       </Canvas>

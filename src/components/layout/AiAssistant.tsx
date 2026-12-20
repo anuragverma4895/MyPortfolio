@@ -151,6 +151,9 @@ const AiAssistant = () => {
       setMessages((prev) => [...prev, userMsg]);
       setIsLoading(true);
 
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 30000);
+
       try {
         // Build history for the API (exclude the current message)
         const history = [...messages, userMsg].slice(-MAX_HISTORY).map((m) => ({
@@ -161,6 +164,7 @@ const AiAssistant = () => {
         const res = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
           body: JSON.stringify({
             message: trimmed,
             history: history.slice(0, -1), // exclude the current message from history
@@ -186,9 +190,13 @@ const AiAssistant = () => {
 
         // Read the SSE stream
         let buffer = '';
-        while (true) {
+        let streamDone = false;
+        while (!streamDone) {
           const { done, value } = await reader.read();
-          if (done) break;
+          if (done) {
+            streamDone = true;
+            break;
+          }
 
           buffer += decoder.decode(value, { stream: true });
 
@@ -205,23 +213,23 @@ const AiAssistant = () => {
               const data = trimmedLine.slice(6); // Remove 'data: '
 
               if (data === '[DONE]') {
+                streamDone = true;
                 break; // Stream completed
               }
 
+              let parsed: { error?: string; text?: string };
               try {
-                const parsed = JSON.parse(data);
-                if (parsed.error) {
-                  throw new Error(parsed.error);
-                }
-                if (parsed.text) {
-                  fullText += parsed.text;
-                  setStreamingContent(fullText);
-                }
-              } catch (parseErr) {
-                if ((parseErr as Error).message?.includes('Too many requests') || 
-                    (parseErr as Error).message?.includes('Something went wrong')) {
-                  throw parseErr;
-                }
+                parsed = JSON.parse(data);
+              } catch {
+                continue;
+              }
+
+              if (parsed.error) {
+                throw new Error(parsed.error);
+              }
+              if (parsed.text) {
+                fullText += parsed.text;
+                setStreamingContent(fullText);
               }
             }
           }
@@ -235,10 +243,15 @@ const AiAssistant = () => {
         setMessages((prev) => [...prev, assistantMsg]);
         setStreamingContent('');
       } catch (err) {
-        const errorMessage =
-          err instanceof Error ? err.message : 'Failed to get response. Please try again.';
+        const isAbort = err instanceof DOMException && err.name === 'AbortError';
+        const errorMessage = isAbort
+          ? 'Request timed out. Please try again.'
+          : err instanceof Error
+            ? err.message
+            : 'Failed to get response. Please try again.';
         setError(errorMessage);
       } finally {
+        window.clearTimeout(timeoutId);
         setIsLoading(false);
         setIsStreaming(false);
         setStreamingContent('');

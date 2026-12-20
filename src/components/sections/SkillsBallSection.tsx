@@ -1,9 +1,11 @@
-import { useRef, useEffect, useState, useMemo } from 'react';
+import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import Tilt from 'react-parallax-tilt';
 import { styles } from '../../constants/styles';
 import { fadeIn } from '../../utils/motion';
 import { useTheme } from '../../context/ThemeContext';
+
+const SUPPORTS_HOVER = typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches;
 
 export type SkillItem = {
   name: string;
@@ -86,15 +88,15 @@ const SkillPill: React.FC<{
 }> = ({ name, icon, index, accentHex, isLight }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.8 }}
+      initial={{ opacity: 0, scale: 0.92 }}
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.04, duration: 0.35, type: 'spring', stiffness: 200 }}
-      whileHover={{
-        scale: 1.08,
-        y: -4,
-        transition: { duration: 0.2 },
-      }}
+      transition={{ delay: Math.min(index * 0.02, 0.12), duration: 0.25, ease: 'easeOut' }}
+      whileHover={SUPPORTS_HOVER ? {
+        scale: 1.06,
+        y: -3,
+        transition: { duration: 0.18 },
+      } : undefined}
       className="group/pill relative cursor-default"
     >
       <div
@@ -161,10 +163,10 @@ const CategoryCard: React.FC<{
       variants={fadeIn('up', 'spring', index * 0.12, 0.75)}
     >
       <Tilt
-        tiltEnable
+        tiltEnable={SUPPORTS_HOVER}
         tiltMaxAngleX={8}
         tiltMaxAngleY={8}
-        glareEnable
+        glareEnable={SUPPORTS_HOVER}
         glareMaxOpacity={isLight ? 0.04 : 0.08}
         glareColor={category.accentHex}
         glarePosition="all"
@@ -280,26 +282,6 @@ function SkillsBallSection({
   skills,
   id = 'skills',
 }: SkillsBallSectionProps) {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '100px' }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   const totalSkills = useMemo(
     () => skillCategories.reduce((sum, cat) => sum + cat.skills.length, 0),
     []
@@ -307,12 +289,11 @@ function SkillsBallSection({
 
   return (
     <motion.section
-      ref={sectionRef}
       id={id}
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.05 }}
-      transition={{ type: 'tween', duration: 0.5, ease: 'easeOut' }}
+      viewport={{ once: true, amount: 0.02 }}
+      transition={{ type: 'tween', duration: 0.35, ease: 'easeOut' }}
       className="relative overflow-hidden py-8 sm:py-10"
     >
       <span className="hash-span">&nbsp;</span>
@@ -340,55 +321,52 @@ function SkillsBallSection({
         </div>
 
         {/* Floating stats pills */}
-        {isVisible && (
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
-            className="mx-auto mb-8 sm:mb-12 flex max-w-4xl flex-wrap items-center justify-center gap-2 sm:gap-3"
-          >
-            {skillCategories.map(cat => (
-              <div
-                key={cat.title}
-                className="flex items-center gap-2 rounded-full border border-white/[0.06] bg-white/[0.02] px-4 py-2 backdrop-blur-sm transition-all duration-300 hover:border-white/15 hover:bg-white/[0.05] hover:-translate-y-0.5 cursor-default"
-              >
-                <span
-                  className={`inline-block h-2 w-2 rounded-full bg-gradient-to-r ${cat.gradient}`}
-                />
-                <span className="text-[12px] font-semibold tracking-wide text-white/60">
-                  {cat.skills.length} {cat.title}
-                </span>
-              </div>
-            ))}
-            <div className="h-4 w-px bg-white/10 hidden sm:block" />
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.35, ease: 'easeOut' }}
+          className="mx-auto mb-8 sm:mb-12 flex max-w-4xl flex-wrap items-center justify-center gap-2 sm:gap-3"
+        >
+          {skillCategories.map(cat => (
             <div
-              className="flex items-center gap-2 rounded-full border border-accent-cyan/20 bg-accent-cyan/[0.06] px-4 py-2 backdrop-blur-sm cursor-default"
+              key={cat.title}
+              className="flex items-center gap-2 rounded-full border border-white/[0.06] bg-white/[0.02] px-4 py-2 backdrop-blur-sm transition-all duration-300 hover:border-white/15 hover:bg-white/[0.05] hover:-translate-y-0.5 cursor-default"
             >
-              <span className="text-[12px] font-bold tracking-wide text-accent-cyan">
-                {totalSkills}+ Skills
+              <span
+                className={`inline-block h-2 w-2 rounded-full bg-gradient-to-r ${cat.gradient}`}
+              />
+              <span className="text-[12px] font-semibold tracking-wide text-white/60">
+                {cat.skills.length} {cat.title}
               </span>
             </div>
-          </motion.div>
-        )}
+          ))}
+          <div className="h-4 w-px bg-white/10 hidden sm:block" />
+          <div
+            className="flex items-center gap-2 rounded-full border border-accent-cyan/20 bg-accent-cyan/[0.06] px-4 py-2 backdrop-blur-sm cursor-default"
+          >
+            <span className="text-[12px] font-bold tracking-wide text-accent-cyan">
+              {totalSkills}+ Skills
+            </span>
+          </div>
+        </motion.div>
 
         {/* 3D Category cards grid */}
-        {isVisible && (
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.1 }}
-            className="grid grid-cols-1 gap-6 md:grid-cols-2"
-          >
-            {skillCategories.map((category, index) => (
-              <CategoryCard
-                key={category.title}
-                category={category}
-                index={index}
-                allSkillIcons={skills}
-              />
-            ))}
-          </motion.div>
-        )}
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.02 }}
+          className="grid grid-cols-1 gap-6 md:grid-cols-2"
+        >
+          {skillCategories.map((category, index) => (
+            <CategoryCard
+              key={category.title}
+              category={category}
+              index={index}
+              allSkillIcons={skills}
+            />
+          ))}
+        </motion.div>
       </div>
     </motion.section>
   );

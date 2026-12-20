@@ -17,14 +17,15 @@ const ConstellationCanvas = () => {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animFrameId: number;
+    let animFrameId: number | null = null;
+    let isVisible = true;
     const isMobile = window.innerWidth < 768;
-    const NODE_COUNT = isMobile ? 36 : 72;
-    const CONNECTION_DIST = isMobile ? 120 : 160;
+    const NODE_COUNT = isMobile ? 28 : 64;
+    const CONNECTION_DIST = isMobile ? 110 : 160;
     const MOUSE_RADIUS = isMobile ? 140 : 200;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = canvas.offsetWidth * dpr;
       canvas.height = canvas.offsetHeight * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -61,8 +62,8 @@ const ConstellationCanvas = () => {
     window.addEventListener("resize", resize);
 
     const draw = () => {
-      if (document.hidden) {
-        animFrameId = requestAnimationFrame(draw);
+      if (!isVisible || document.hidden) {
+        animFrameId = null;
         return;
       }
 
@@ -138,10 +139,32 @@ const ConstellationCanvas = () => {
       animFrameId = requestAnimationFrame(draw);
     };
 
-    draw();
+    const startLoop = () => {
+      if (animFrameId === null && isVisible && !document.hidden) {
+        animFrameId = requestAnimationFrame(draw);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) startLoop();
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(canvas);
+
+    const onVisibilityChange = () => {
+      if (!document.hidden) startLoop();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    startLoop();
 
     return () => {
-      cancelAnimationFrame(animFrameId);
+      if (animFrameId !== null) cancelAnimationFrame(animFrameId);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       canvas.removeEventListener("mousemove", handleMouse);
       canvas.removeEventListener("mouseleave", handleMouseLeave);
       window.removeEventListener("resize", resize);

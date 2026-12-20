@@ -4,7 +4,7 @@ import { Variants } from "framer-motion";
 export const textVariant = () => {
   return {
     hidden: {
-      y: -30,
+      y: -16,
       opacity: 0,
     },
     show: {
@@ -12,7 +12,7 @@ export const textVariant = () => {
       opacity: 1,
       transition: {
         type: "tween",
-        duration: 0.5,
+        duration: 0.32,
         ease: "easeOut",
       },
     },
@@ -25,14 +25,14 @@ export const fadeIn = (
   delay: TMotion["delay"],
   duration: TMotion["duration"]
 ): Variants => {
-  // Cap delay and duration for snappier feel
-  const cappedDelay = Math.min(delay, 0.3);
-  const cappedDuration = Math.min(duration, 0.6);
+  // Keep entrance animations snappy so fast scrolling never feels blocked.
+  const cappedDelay = Math.min(delay, 0.15);
+  const cappedDuration = Math.min(duration, 0.36);
 
   return {
     hidden: {
-      x: direction === "left" ? 60 : direction === "right" ? -60 : 0,
-      y: direction === "up" ? 60 : direction === "down" ? -60 : 0,
+      x: direction === "left" ? 28 : direction === "right" ? -28 : 0,
+      y: direction === "up" ? 24 : direction === "down" ? -24 : 0,
       opacity: 0,
     },
     show: {
@@ -40,7 +40,7 @@ export const fadeIn = (
       y: 0,
       opacity: 1,
       transition: {
-        type: type || "tween",
+        type: type === "spring" ? "tween" : type || "tween",
         delay: cappedDelay,
         duration: cappedDuration,
         ease: "easeOut",
@@ -55,7 +55,7 @@ export const zoomIn = (
 ) => {
   return {
     hidden: {
-      scale: 0.8,
+      scale: 0.92,
       opacity: 0,
     },
     show: {
@@ -63,8 +63,8 @@ export const zoomIn = (
       opacity: 1,
       transition: {
         type: "tween",
-        delay: Math.min(delay, 0.3),
-        duration: Math.min(duration, 0.5),
+        delay: Math.min(delay, 0.15),
+        duration: Math.min(duration, 0.35),
         ease: "easeOut",
       },
     },
@@ -79,16 +79,18 @@ export const slideIn = (
 ) => {
   return {
     hidden: {
-      x: direction === "left" ? "-100%" : direction === "right" ? "100%" : 0,
-      y: direction === "up" ? "100%" : direction === "down" ? "100%" : 0,
+      x: direction === "left" ? -36 : direction === "right" ? 36 : 0,
+      y: direction === "up" ? 32 : direction === "down" ? -32 : 0,
+      opacity: 0,
     },
     show: {
       x: 0,
       y: 0,
+      opacity: 1,
       transition: {
         type: type || "tween",
-        delay: Math.min(delay, 0.2),
-        duration: Math.min(duration, 0.6),
+        delay: Math.min(delay, 0.12),
+        duration: Math.min(duration, 0.38),
         ease: [0.25, 0.46, 0.45, 0.94],
       },
     },

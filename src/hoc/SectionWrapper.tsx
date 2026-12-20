@@ -12,16 +12,14 @@ const getSectionReveal = (): Variants => {
   return {
     hidden: {
       opacity: 0,
-      y: 36,
-      scale: 0.985,
+      y: 20,
     },
     show: {
       opacity: 1,
       y: 0,
-      scale: 1,
       transition: {
         type: "tween",
-        duration: 0.5,
+        duration: 0.35,
         ease: "easeOut",
       },
     },
@@ -38,7 +36,7 @@ const SectionWrapper = (
         variants={getSectionReveal()}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, amount: 0.05 }}
+        viewport={{ once: true, amount: 0.02 }}
         className={`${styles.padding} light-section-surface relative z-0 mx-auto max-w-7xl`}
         id={idName}
       >
